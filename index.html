@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://theboyck.github.io/voidflickOS/" />
 
   <!-- JANGAN HAPUS: Tempel ulang meta tag google-site-verification kamu di bawah baris ini -->
-   <meta name="google-site-verification" content="MdzIqJYqlj23USa4gYBmxwSPsCbuoeHMmZS-gOU_sw0" />
+  <meta name="google-site-verification" content="MdzIqJYqlj23USa4gYBmxwSPsCbuoeHMmZS-gOU_sw0" />
 
   <style>
     :root {
@@ -52,7 +52,6 @@
       position: relative;
     }
 
-    /* Subtle HUD Grid */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -72,7 +71,6 @@
       padding: 2rem 1.5rem 4rem;
     }
 
-    /* Top HUD Bar */
     .hud-top {
       display: flex;
       justify-content: space-between;
@@ -107,7 +105,6 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    /* Split Hero Section */
     .hero {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -117,9 +114,7 @@
       padding: 2.5rem 0 2rem;
     }
 
-    .hero-left {
-      z-index: 2;
-    }
+    .hero-left { z-index: 2; }
 
     .badge {
       display: inline-flex;
@@ -218,7 +213,7 @@
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
     }
 
-    /* Sci-Fi Hologram Map Stage */
+    /* Sci-Fi Hologram Map Stage (Draggable on PC & Mobile) */
     .hero-right {
       position: relative;
       display: flex;
@@ -235,6 +230,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .holo-stage:active {
+      cursor: grabbing;
     }
 
     #scifiMap {
@@ -243,9 +246,9 @@
       width: 100%;
       height: 100%;
       filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.25));
+      pointer-events: none;
     }
 
-    /* Reactive Rotating Outer HUD Rings */
     .hud-ring {
       position: absolute;
       border-radius: 50%;
@@ -271,7 +274,7 @@
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes spinRev { to { transform: rotate(-360deg); } }
 
-    /* Interactive Mouse-Reactive V Logo */
+    /* Draggable 3D V Logo */
     .v-core {
       position: relative;
       z-index: 3;
@@ -281,23 +284,21 @@
       align-items: center;
       justify-content: center;
       border-radius: 28px;
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.2), rgba(4, 7, 13, 0.65));
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.22), rgba(4, 7, 13, 0.65));
       border: 1px solid rgba(34, 211, 238, 0.45);
       box-shadow: 0 0 36px rgba(34, 211, 238, 0.28), inset 0 0 22px rgba(168, 85, 247, 0.22);
       backdrop-filter: blur(6px);
       transform-style: preserve-3d;
-      transition: transform 0.1s ease-out, box-shadow 0.2s ease;
-      cursor: pointer;
+      pointer-events: none;
     }
 
     .v-svg {
       width: 76px;
       height: 76px;
       filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
-      transform: translateZ(28px);
+      transform: translateZ(26px);
     }
 
-    /* Live Sci-Fi Timestamp Overlay */
     .hud-clock {
       position: absolute;
       bottom: 8%;
@@ -311,9 +312,20 @@
       padding: 0.25rem 0.75rem;
       border-radius: 4px;
       backdrop-filter: blur(4px);
+      pointer-events: none;
     }
 
-    /* Features + Terminal Split Layout */
+    .drag-hint {
+      position: absolute;
+      top: 5%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(140, 164, 184, 0.75);
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
     .lower-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -362,7 +374,6 @@
       border-radius: 4px;
     }
 
-    /* Terminal Panel */
     .terminal {
       display: flex;
       flex-direction: column;
@@ -448,7 +459,6 @@
 
     footer a { color: var(--cyan); text-decoration: none; }
 
-    /* Mobile Responsive */
     @media (max-width: 860px) {
       .hero, .lower-grid {
         grid-template-columns: 1fr;
@@ -477,7 +487,7 @@
 
   <main class="container">
     <nav class="hud-top">
-      <div class="hud-brand"><span class="pulse-dot"></span> VOIDFICK // OS</div>
+      <div class="hud-brand"><span class="pulse-dot"></span> VOIDFLICK // OS</div>
       <div>DEBIAN 13 BASE • EXPERIMENTAL</div>
     </nav>
 
@@ -502,11 +512,12 @@
 
       <div class="hero-right">
         <div class="holo-stage" id="holoStage">
+          <div class="drag-hint">↻ Drag / Swipe to Rotate</div>
           <canvas id="scifiMap"></canvas>
           <div class="hud-ring hud-ring-outer"></div>
           <div class="hud-ring hud-ring-mid"></div>
 
-          <div class="v-core" id="vLogo" title="Move your mouse around!">
+          <div class="v-core" id="vLogo">
             <svg class="v-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="vGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
@@ -598,34 +609,50 @@
       });
     });
 
-    // 4. Interactive 3D Mouse-Reactive Logo V
+    // 4. Drag / Swipe to Rotate (Mouse & Touch) with Inertia
+    const stage = document.getElementById("holoStage");
     const vLogo = document.getElementById("vLogo");
-    let targetMouseX = 0, targetMouseY = 0;
-
-    window.addEventListener("mousemove", (e) => {
-      const rect = vLogo.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-
-      const dx = (e.clientX - cx) / (window.innerWidth / 2);
-      const dy = (e.clientY - cy) / (window.innerHeight / 2);
-
-      targetMouseX = dx;
-      targetMouseY = dy;
-
-      const rotateY = Math.max(-28, Math.min(28, dx * 28));
-      const rotateX = Math.max(-28, Math.min(28, -dy * 28));
-      const moveX = dx * 16;
-      const moveY = dy * 16;
-
-      vLogo.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      vLogo.style.boxShadow = `${-dx * 22}px ${-dy * 22}px 40px rgba(34, 211, 238, 0.35), 0 0 32px rgba(168, 85, 247, 0.35)`;
-    });
-
-    // 5. Sci-Fi Wireframe Hologram Sphere (Canvas)
     const canvas = document.getElementById("scifiMap");
     const ctx = canvas.getContext("2d");
 
+    let angleY = 0;
+    let angleX = 0.2;
+    let velY = 0.0045;
+    let velX = 0;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    stage.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      velY = dx * 0.008;
+      velX = dy * 0.008;
+      angleY += velY;
+      angleX += velX;
+    });
+
+    function stopDrag(e) {
+      isDragging = false;
+      if (e.pointerId !== undefined && stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+    }
+    stage.addEventListener("pointerup", stopDrag);
+    stage.addEventListener("pointercancel", stopDrag);
+
+    // 5. Sci-Fi Wireframe Hologram Sphere
     let w, h, radius;
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -639,13 +666,12 @@
     resize();
     window.addEventListener("resize", resize);
 
-    // Generate Fibonacci sphere points
     const NODE_COUNT = 120;
     const nodes = [];
     for (let i = 0; i < NODE_COUNT; i++) {
       const y = 1 - (i / (NODE_COUNT - 1)) * 2;
       const rAtY = Math.sqrt(1 - y * y);
-      const theta = 2.399963229728653 * i; // golden angle
+      const theta = 2.399963229728653 * i;
       nodes.push({
         x: Math.cos(theta) * rAtY,
         y: y,
@@ -653,28 +679,35 @@
       });
     }
 
-    let angleY = 0;
-    let angleX = 0.25;
-
     function drawSphere() {
       ctx.clearRect(0, 0, w, h);
       const cx = w / 2;
       const cy = h / 2;
 
-      angleY += 0.0045 + targetMouseX * 0.008;
-      angleX += ((targetMouseY * 0.5) - angleX) * 0.04;
+      if (!isDragging) {
+        angleY += velY;
+        angleX += velX;
+        velY *= 0.96;
+        velX *= 0.96;
+        // Slow auto-rotate when idle
+        if (Math.abs(velY) < 0.004) {
+          velY += (0.0045 - velY) * 0.02;
+        }
+      }
+
+      // Rotate the V Logo together with the sphere
+      const degY = (angleY * 180) / Math.PI;
+      const degX = (-angleX * 180) / Math.PI;
+      vLogo.style.transform = `rotateX(${degX}deg) rotateY(${degY}deg)`;
 
       const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
       const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
 
       const projected = nodes.map((p) => {
-        // Rotate Y
-        let x1 = p.x * cosY - p.z * sinY;
-        let z1 = p.z * cosY + p.x * sinY;
-        // Rotate X
-        let y2 = p.y * cosX - z1 * sinX;
-        let z2 = z1 * cosX + p.y * sinX;
-
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
         const scale = 2.6 / (2.6 - z2);
         return {
           x: cx + x1 * radius * scale,
@@ -684,7 +717,7 @@
         };
       });
 
-      // Draw wireframe connections
+      // Wireframe connections
       for (let i = 0; i < projected.length; i++) {
         for (let j = i + 1; j < projected.length; j++) {
           const a = projected[i];
@@ -704,7 +737,7 @@
         }
       }
 
-      // Draw glowing nodes
+      // Glowing nodes
       for (const p of projected) {
         const depth = (p.z + 1) / 2;
         const size = 1 + depth * 2.1;
