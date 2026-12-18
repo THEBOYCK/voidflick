@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voidflick OS — Born from Dev Boredom :3</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Voidflick OS is an experimental custom Debian 13 (Trixie) remastered Linux ISO with Cinnamon GUI and Zsh CLI editions, custom v* command shortcuts, and voidinstall. Born from dev boredom :3" />
+  <meta name="keywords" content="Voidflick OS, voidflick, Debian 13, custom Linux ISO, voidinstall, v* commands, remastered Debian, Linux distro, THEBOYCK" />
+  <meta name="author" content="THEBOYCK" />
+
+  <!-- Open Graph (biar preview link di Discord/WA/X cakep) -->
+  <meta property="og:title" content="Voidflick OS" />
+  <meta property="og:description" content="Custom Debian 13 remastered Linux ISO — born from dev boredom :3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://theboyck.github.io/voidflick/" />
+
+  <!-- Tempel meta tag Google Search Console di bawah baris ini nanti -->
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #12161c;
+      --border: #232a35;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.25);
+      --cyan: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181028 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #fff, #c084fc, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #9333ea;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .terminal {
+      background: #07090c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      background: #12161c;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #22c55e; }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .terminal pre {
+      padding: 1.2rem 1.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .prompt { color: var(--accent); }
+    .cmd { color: var(--cyan); }
+    .comment { color: #64748b; }
+
+    .warning {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: #fcd34d;
+      margin-top: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">v1.0 • EXPERIMENTAL • DEBIAN 13 BASE</div>
+      <h1>Voidflick OS</h1>
+      <p class="tagline">"born from dev boredom :3"</p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/THEBOYCK/voidflick/releases" target="_blank" rel="noopener">
+          Download ISO (Releases)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/THEBOYCK/voidflick" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Two Editions</h3>
+        <p>Available in a remastered <strong>GUI Edition</strong> (Cinnamon + Firefox, LibreOffice, Celluloid) and a lightweight <strong>CLI Edition</strong> powered by Zsh.</p>
+      </div>
+      <div class="card">
+        <h3>Custom v* Commands</h3>
+        <p>Built-in custom shell command ecosystem with <code>v*</code> shortcuts designed for faster terminal workflows right out of the box.</p>
+      </div>
+      <div class="card">
+        <h3>voidinstall &amp; Custom Boot</h3>
+        <p>Ships with the custom <code>voidinstall</code> installer, custom GRUB boot menu, and Voidflick branding built on top of Debian 13.</p>
+      </div>
+    </section>
+
+    <section class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span class="terminal-title">voidflick@live:~</span>
+      </div>
+      <pre><span class="comment"># Check out the project</span>
+<span class="prompt">voidflick@live:~$</span> <span class="cmd">git clone</span> https://github.com/THEBOYCK/voidflick.git
+
+<span class="comment"># Launch the custom installer (inside Voidflick ISO)</span>
+<span class="prompt">voidflick@live:~$</span> <span class="cmd">sudo voidinstall</span></pre>
+    </section>
+
+    <div class="warning">
+      <strong>⚠️ Experimental Release:</strong> Voidflick OS is an experimental hobby distro made out of pure dev boredom. Test it in a VM first (VMware, VirtualBox, QEMU/Proxmox) and use at your own risk!
+    </div>
+
+    <footer>
+      Built by <a href="https://github.com/THEBOYCK" target="_blank" rel="noopener">THEBOYCK</a> • Voidflick OS — Debian 13 Remastered ISO
+    </footer>
+  </main>
+</body>
+</html>
