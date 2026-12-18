@@ -6,11 +6,11 @@
   <title>Voidflick OS — Born from Dev Boredom :3</title>
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Voidflick OS is an experimental custom Debian 13 (Trixie) remastered Linux ISO with Cinnamon GUI and Zsh CLI editions, custom v* command shortcuts, and voidinstall. Born from dev boredom :3" />
+  <meta name="description" content="Voidflick OS is an experimental custom Debian 13 (Trixie) remastered Linux ISO with Cinnamon GUI and Zsh CLI editions, custom v* command shortcuts, and voidinstall (CLI Edition). Born from dev boredom :3" />
   <meta name="keywords" content="Voidflick OS, voidflick, Debian 13, custom Linux ISO, voidinstall, v* commands, remastered Debian, Linux distro, THEBOYCK" />
   <meta name="author" content="THEBOYCK" />
 
-  <!-- Open Graph (biar preview link di Discord/WA/X cakep) -->
+  <!-- Open Graph -->
   <meta property="og:title" content="Voidflick OS" />
   <meta property="og:description" content="Custom Debian 13 remastered Linux ISO — born from dev boredom :3" />
   <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #a855f7;
-      --accent-glow: rgba(168, 85, 247, 0.25);
+      --accent-glow: rgba(168, 85, 247, 0.3);
       --cyan: #22d3ee;
     }
 
@@ -52,7 +52,25 @@
 
     header {
       text-align: center;
-      padding: 3.5rem 0 2.5rem;
+      padding: 2.5rem 0 2.5rem;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 1.25rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 32px var(--accent-glow);
+    }
+
+    .logo-svg {
+      width: 56px;
+      height: 56px;
     }
 
     .badge {
@@ -64,14 +82,14 @@
       border: 1px solid rgba(34, 211, 238, 0.3);
       padding: 0.3rem 0.8rem;
       border-radius: 999px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     h1 {
       font-size: clamp(2.5rem, 6vw, 3.8rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
       background: linear-gradient(90deg, #fff, #c084fc, #22d3ee);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -150,6 +168,12 @@
       color: var(--muted);
     }
 
+    .card code {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
     .terminal {
       background: #07090c;
       border: 1px solid var(--border);
@@ -223,6 +247,20 @@
 <body>
   <main class="container">
     <header>
+      <div class="logo-wrap" aria-label="Voidflick OS Logo">
+        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="55%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <path d="M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z" fill="url(#vGrad)" />
+          <path d="M41 20 L50 44 L59 20" stroke="#0b0d10" stroke-width="5" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <br />
       <div class="badge">v1.0 • EXPERIMENTAL • DEBIAN 13 BASE</div>
       <h1>Voidflick OS</h1>
       <p class="tagline">"born from dev boredom :3"</p>
@@ -248,7 +286,7 @@
       </div>
       <div class="card">
         <h3>voidinstall &amp; Custom Boot</h3>
-        <p>Ships with the custom <code>voidinstall</code> installer, custom GRUB boot menu, and Voidflick branding built on top of Debian 13.</p>
+        <p>The lightweight <strong>CLI Edition</strong> ships with the custom <code>voidinstall</code> installer, alongside a custom GRUB boot menu and Voidflick branding built on top of Debian 13.</p>
       </div>
     </section>
 
@@ -262,7 +300,7 @@
       <pre><span class="comment"># Check out the project</span>
 <span class="prompt">voidflick@live:~$</span> <span class="cmd">git clone</span> https://github.com/THEBOYCK/voidflick.git
 
-<span class="comment"># Launch the custom installer (inside Voidflick ISO)</span>
+<span class="comment"># Launch the custom installer (CLI Edition only)</span>
 <span class="prompt">voidflick@live:~$</span> <span class="cmd">sudo voidinstall</span></pre>
     </section>
 
