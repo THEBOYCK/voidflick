@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Voidflick OS — Born from Dev Boredom :3</title>
 
+  <!-- Favicon Logo V Voidflick OS -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='15' y1='15' x2='85' y2='85' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23c084fc'/%3E%3Cstop offset='55%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Cpath d='M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z' fill='url(%23v)'/%3E%3Cpath d='M41 20 L50 44 L59 20' stroke='%230b0d10' stroke-width='5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
   <!-- SEO Meta Tags -->
   <meta name="description" content="Voidflick OS is an experimental custom Debian 13 (Trixie) remastered Linux ISO with Cinnamon GUI and Zsh CLI editions, custom v* command shortcuts, and voidinstall (CLI Edition). Born from dev boredom :3" />
   <meta name="keywords" content="Voidflick OS, voidflick, Debian 13, custom Linux ISO, voidinstall, v* commands, remastered Debian, Linux distro, THEBOYCK" />
@@ -14,23 +17,22 @@
   <meta property="og:title" content="Voidflick OS" />
   <meta property="og:description" content="Custom Debian 13 remastered Linux ISO — born from dev boredom :3" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://theboyck.github.io/voidflick/" />
-  <meta name="google-site-verification" content="MdzIqJYqlj23USa4gYBmxwSPsCbuoeHMmZS-gOU_sw0" />
-  <!-- Favicon Logo V Voidflick OS -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='15' y1='15' x2='85' y2='85' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23c084fc'/%3E%3Cstop offset='55%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Cpath d='M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z' fill='url(%23v)'/%3E%3Cpath d='M41 20 L50 44 L59 20' stroke='%230b0d10' stroke-width='5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <meta property="og:url" content="https://theboyck.github.io/voidflickOS/" />
 
-  <!-- Tempel meta tag Google Search Console di bawah baris ini nanti -->
+  <!-- JANGAN HAPUS: Tempel ulang meta tag google-site-verification kamu di bawah baris ini -->
+   <meta name="google-site-verification" content="MdzIqJYqlj23USa4gYBmxwSPsCbuoeHMmZS-gOU_sw0" />
 
   <style>
     :root {
-      --bg: #0b0d10;
-      --card: #12161c;
-      --border: #232a35;
-      --text: #e6edf3;
+      --bg: #07080d;
+      --card: rgba(16, 20, 29, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f0f6fc;
       --muted: #8b949e;
       --accent: #a855f7;
-      --accent-glow: rgba(168, 85, 247, 0.3);
+      --accent-glow: rgba(168, 85, 247, 0.45);
       --cyan: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.35);
     }
 
     * {
@@ -39,72 +41,192 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #181028 0%, var(--bg) 55%);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Cyber Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 0%, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 0%, transparent 75%);
+      z-index: -2;
+      animation: gridShift 22s linear infinite;
+    }
+
+    @keyframes gridShift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(48px); }
+    }
+
+    /* Floating Ambient Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--accent);
+      top: -120px;
+      left: 15%;
+      animation: orbFloat1 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: var(--cyan);
+      top: 120px;
+      right: 10%;
+      opacity: 0.25;
+      animation: orbFloat2 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(60px, 50px) scale(1.12); }
+    }
+
+    @keyframes orbFloat2 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-70px, 60px) scale(0.95); }
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 3rem 1.5rem 4rem;
     }
 
+    /* Hero Section */
     header {
       text-align: center;
-      padding: 2.5rem 0 2.5rem;
+      padding: 3rem 0 2.5rem;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .logo-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 92px;
-      height: 92px;
-      margin-bottom: 1.25rem;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.08));
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      box-shadow: 0 0 32px var(--accent-glow);
+      width: 102px;
+      height: 102px;
+      margin-bottom: 1.5rem;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 0 38px var(--accent-glow), inset 0 0 18px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
 
     .logo-svg {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.55));
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       color: var(--cyan);
       background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      padding: 0.3rem 0.8rem;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(90deg, #fff, #c084fc, #22d3ee);
+      letter-spacing: -0.04em;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(90deg, #fff 0%, #d8b4fe 35%, #a855f7 60%, #22d3ee 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: textShimmer 5s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
     }
 
     .tagline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.15rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 2.2rem;
+      min-height: 1.8rem;
     }
 
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      background: var(--cyan);
+      vertical-align: -0.15em;
+      margin-left: 3px;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Buttons */
     .cta-group {
       display: flex;
       gap: 1rem;
@@ -113,56 +235,86 @@
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
+      gap: 0.55rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #9333ea, #a855f7, #06b6d4);
+      background-size: 180% 180%;
       color: #fff;
-      box-shadow: 0 0 20px var(--accent-glow);
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
     }
 
     .btn-primary:hover {
-      background: #9333ea;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      background-position: right center;
+      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.35);
     }
 
     .btn-secondary {
-      background: var(--card);
+      background: rgba(18, 22, 31, 0.8);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      border-color: var(--cyan);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.15);
     }
 
+    /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin: 2.5rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin: 3rem 0 2.5rem;
     }
 
     .card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+      border-radius: 16px;
+      padding: 1.65rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.18);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
       color: #fff;
     }
 
@@ -173,30 +325,42 @@
 
     .card code {
       color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.86em;
     }
 
+    /* Interactive Terminal */
     .terminal {
-      background: #07090c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: rgba(8, 10, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
       overflow: hidden;
       margin: 2rem 0;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
     }
 
     .terminal-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1.1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
       gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      background: #12161c;
-      border-bottom: 1px solid var(--border);
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
     }
     .dot.r { background: #ef4444; }
@@ -204,40 +368,64 @@
     .dot.g { background: #22c55e; }
 
     .terminal-title {
-      margin-left: 0.5rem;
+      margin-left: 0.6rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .terminal pre {
-      padding: 1.2rem 1.4rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
-      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .prompt { color: var(--accent); }
+    .copy-btn:hover {
+      background: rgba(34, 211, 238, 0.15);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .terminal pre {
+      padding: 1.35rem 1.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      line-height: 1.75;
+    }
+
+    .prompt { color: var(--accent); font-weight: 600; }
     .cmd { color: var(--cyan); }
     .comment { color: #64748b; }
 
+    /* Warning Box */
     .warning {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
       font-size: 0.9rem;
       color: #fcd34d;
       margin-top: 2rem;
+      backdrop-filter: blur(8px);
     }
 
     footer {
       text-align: center;
       margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -245,9 +433,17 @@
       color: var(--cyan);
       text-decoration: none;
     }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
   <main class="container">
     <header>
       <div class="logo-wrap" aria-label="Voidflick OS Logo">
@@ -260,47 +456,53 @@
             </linearGradient>
           </defs>
           <path d="M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z" fill="url(#vGrad)" />
-          <path d="M41 20 L50 44 L59 20" stroke="#0b0d10" stroke-width="5" stroke-linejoin="round" />
+          <path d="M41 20 L50 44 L59 20" stroke="#07080d" stroke-width="5" stroke-linejoin="round" />
         </svg>
       </div>
       <br />
-      <div class="badge">v1.0 • EXPERIMENTAL • DEBIAN 13 BASE</div>
+      <div class="badge"><span class="pulse-dot"></span> v1.0 • EXPERIMENTAL • DEBIAN 13 BASE</div>
       <h1>Voidflick OS</h1>
-      <p class="tagline">"born from dev boredom :3"</p>
+      <p class="tagline">"<span id="typed"></span><span class="cursor"></span>"</p>
 
       <div class="cta-group">
         <a class="btn btn-primary" href="https://github.com/THEBOYCK/voidflick/releases" target="_blank" rel="noopener">
-          Download ISO (Releases)
+          ↓ Download ISO (Releases)
         </a>
         <a class="btn btn-secondary" href="https://github.com/THEBOYCK/voidflick" target="_blank" rel="noopener">
-          View on GitHub
+          View on GitHub ↗
         </a>
       </div>
     </header>
 
     <section class="grid">
       <div class="card">
+        <div class="card-icon">🖥️</div>
         <h3>Two Editions</h3>
         <p>Available in a remastered <strong>GUI Edition</strong> (Cinnamon + Firefox, LibreOffice, Celluloid) and a lightweight <strong>CLI Edition</strong> powered by Zsh.</p>
       </div>
       <div class="card">
+        <div class="card-icon">⚡</div>
         <h3>Custom v* Commands</h3>
         <p>Built-in custom shell command ecosystem with <code>v*</code> shortcuts designed for faster terminal workflows right out of the box.</p>
       </div>
       <div class="card">
+        <div class="card-icon">🚀</div>
         <h3>voidinstall &amp; Custom Boot</h3>
-        <p>The lightweight <strong>CLI Edition</strong> ships with the custom <code>voidinstall</code> installer, alongside a custom GRUB boot menu and Voidflick branding built on top of Debian 13.</p>
+        <p>The lightweight <strong>CLI Edition</strong> ships with the custom <code>voidinstall</code> installer, alongside a custom GRUB boot menu and Voidflick branding on Debian 13.</p>
       </div>
     </section>
 
     <section class="terminal">
       <div class="terminal-bar">
-        <span class="dot r"></span>
-        <span class="dot y"></span>
-        <span class="dot g"></span>
-        <span class="terminal-title">voidflick@live:~</span>
+        <div class="terminal-dots">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+          <span class="terminal-title">voidflick@live:~</span>
+        </div>
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
       </div>
-      <pre><span class="comment"># Check out the project</span>
+      <pre id="codeBlock"><span class="comment"># Check out the project</span>
 <span class="prompt">voidflick@live:~$</span> <span class="cmd">git clone</span> https://github.com/THEBOYCK/voidflick.git
 
 <span class="comment"># Launch the custom installer (CLI Edition only)</span>
@@ -308,12 +510,38 @@
     </section>
 
     <div class="warning">
-      <strong>⚠️ Experimental Release:</strong> Voidflick OS is an experimental hobby distro made out of pure dev boredom. Test it in a VM first (VMware, VirtualBox, QEMU/Proxmox) and use at your own risk!
+      <span>⚠️</span>
+      <div><strong>Experimental Release:</strong> Voidflick OS is an experimental hobby distro made out of pure dev boredom. Test it in a VM first (VMware, VirtualBox, QEMU/Proxmox) and use at your own risk!</div>
     </div>
 
     <footer>
       Built by <a href="https://github.com/THEBOYCK" target="_blank" rel="noopener">THEBOYCK</a> • Voidflick OS — Debian 13 Remastered ISO
     </footer>
   </main>
+
+  <script>
+    // Typing animation for tagline
+    const text = "born from dev boredom :3";
+    const typedEl = document.getElementById("typed");
+    let idx = 0;
+    function typeLoop() {
+      if (idx < text.length) {
+        typedEl.textContent += text.charAt(idx);
+        idx++;
+        setTimeout(typeLoop, 55);
+      }
+    }
+    setTimeout(typeLoop, 300);
+
+    // Copy button for terminal commands
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", () => {
+      const cmdText = "git clone https://github.com/THEBOYCK/voidflick.git\nsudo voidinstall";
+      navigator.clipboard.writeText(cmdText).then(() => {
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1600);
+      });
+    });
+  </script>
 </body>
 </html>
