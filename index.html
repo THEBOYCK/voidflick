@@ -6,7 +6,7 @@
   <title>Voidflick OS — Born from Dev Boredom :3</title>
 
   <!-- Favicon Logo V Voidflick OS -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='15' y1='15' x2='85' y2='85' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23c084fc'/%3E%3Cstop offset='55%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Cpath d='M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z' fill='url(%23v)'/%3E%3Cpath d='M41 20 L50 44 L59 20' stroke='%230b0d10' stroke-width='5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='15' y1='15' x2='85' y2='85' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23c084fc'/%3E%3Cstop offset='55%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%2305080f'/%3E%3Cpath d='M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z' fill='url(%23v)'/%3E%3Cpath d='M41 20 L50 44 L59 20' stroke='%2305080f' stroke-width='5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
   <!-- SEO Meta Tags -->
   <meta name="description" content="Voidflick OS is an experimental custom Debian 13 (Trixie) remastered Linux ISO with Cinnamon GUI and Zsh CLI editions, custom v* command shortcuts, and voidinstall (CLI Edition). Born from dev boredom :3" />
@@ -24,15 +24,14 @@
 
   <style>
     :root {
-      --bg: #07080d;
-      --card: rgba(16, 20, 29, 0.72);
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #04070d;
+      --card: rgba(10, 18, 30, 0.65);
+      --border: rgba(34, 211, 238, 0.16);
       --text: #f0f6fc;
-      --muted: #8b949e;
+      --muted: #8ca4b8;
       --accent: #a855f7;
-      --accent-glow: rgba(168, 85, 247, 0.45);
       --cyan: #22d3ee;
-      --cyan-glow: rgba(34, 211, 238, 0.35);
+      --cyan-soft: rgba(34, 211, 238, 0.12);
     }
 
     * {
@@ -41,9 +40,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -55,122 +52,45 @@
       position: relative;
     }
 
-    /* Animated Cyber Grid Background */
+    /* Subtle HUD Grid */
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(168, 85, 247, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at 50% 25%, #000 0%, transparent 75%);
-      -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 0%, transparent 75%);
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 65% 35%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 65% 35%, #000 0%, transparent 78%);
       z-index: -2;
-      animation: gridShift 22s linear infinite;
-    }
-
-    @keyframes gridShift {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(48px); }
-    }
-
-    /* Floating Ambient Orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      z-index: -1;
       pointer-events: none;
     }
 
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: var(--accent);
-      top: -120px;
-      left: 15%;
-      animation: orbFloat1 14s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 360px;
-      height: 360px;
-      background: var(--cyan);
-      top: 120px;
-      right: 10%;
-      opacity: 0.25;
-      animation: orbFloat2 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes orbFloat1 {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(60px, 50px) scale(1.12); }
-    }
-
-    @keyframes orbFloat2 {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(-70px, 60px) scale(0.95); }
-    }
-
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 2rem 1.5rem 4rem;
     }
 
-    /* Hero Section */
-    header {
-      text-align: center;
-      padding: 3rem 0 2.5rem;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .logo-wrap {
-      display: inline-flex;
+    /* Top HUD Bar */
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      width: 102px;
-      height: 102px;
-      margin-bottom: 1.5rem;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.1));
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      box-shadow: 0 0 38px var(--accent-glow), inset 0 0 18px rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      animation: floatLogo 4s ease-in-out infinite;
-    }
-
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .logo-svg {
-      width: 60px;
-      height: 60px;
-      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.55));
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      padding: 0.75rem 0 2rem;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.1);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.15rem;
-      backdrop-filter: blur(8px);
+      color: var(--muted);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
     }
 
     .pulse-dot {
@@ -178,43 +98,67 @@
       height: 7px;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      animation: pulse 1.8s infinite;
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* Split Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+      min-height: 500px;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .hero-left {
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
     }
 
     h1 {
-      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
       font-weight: 800;
+      line-height: 1.05;
       letter-spacing: -0.04em;
-      margin-bottom: 0.4rem;
-      background: linear-gradient(90deg, #fff 0%, #d8b4fe 35%, #a855f7 60%, #22d3ee 100%);
-      background-size: 200% auto;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(95deg, #ffffff 0%, #c084fc 45%, #22d3ee 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: textShimmer 5s linear infinite;
-    }
-
-    @keyframes textShimmer {
-      to { background-position: 200% center; }
     }
 
     .tagline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #cbd5e1;
-      margin-bottom: 2.2rem;
-      min-height: 1.8rem;
+      margin-bottom: 1.2rem;
+      min-height: 1.7rem;
     }
 
     .cursor {
       display: inline-block;
       width: 9px;
-      height: 1.1em;
+      height: 1.05em;
       background: var(--cyan);
       vertical-align: -0.15em;
       margin-left: 3px;
@@ -226,292 +170,397 @@
       50% { opacity: 0; }
     }
 
-    /* Buttons */
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
     .cta-group {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
     .btn {
-      position: relative;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.85rem 1.7rem;
-      border-radius: 10px;
+      gap: 0.5rem;
+      padding: 0.85rem 1.55rem;
+      border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #9333ea, #a855f7, #06b6d4);
-      background-size: 180% 180%;
+      background: linear-gradient(135deg, #9333ea, #06b6d4);
       color: #fff;
-      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
     }
 
     .btn-primary:hover {
-      transform: translateY(-3px);
-      background-position: right center;
-      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.5);
     }
 
     .btn-secondary {
-      background: rgba(18, 22, 31, 0.8);
+      background: rgba(10, 18, 30, 0.8);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
     .btn-secondary:hover {
       border-color: var(--cyan);
-      color: #fff;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
     }
 
-    /* Cards Grid */
-    .grid {
+    /* Sci-Fi Hologram Map Stage */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .holo-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #scifiMap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.25));
+    }
+
+    /* Reactive Rotating Outer HUD Rings */
+    .hud-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hud-ring-outer {
+      width: 92%;
+      height: 92%;
+      border: 1px dashed rgba(34, 211, 238, 0.28);
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .hud-ring-mid {
+      width: 78%;
+      height: 78%;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-top-color: var(--cyan);
+      border-bottom-color: var(--accent);
+      animation: spinRev 18s linear infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+
+    /* Interactive Mouse-Reactive V Logo */
+    .v-core {
+      position: relative;
+      z-index: 3;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.2), rgba(4, 7, 13, 0.65));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.28), inset 0 0 22px rgba(168, 85, 247, 0.22);
+      backdrop-filter: blur(6px);
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .v-svg {
+      width: 76px;
+      height: 76px;
+      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
+      transform: translateZ(28px);
+    }
+
+    /* Live Sci-Fi Timestamp Overlay */
+    .hud-clock {
+      position: absolute;
+      bottom: 8%;
+      z-index: 4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      background: rgba(4, 7, 13, 0.78);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Features + Terminal Split Layout */
+    .lower-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 1.25rem;
-      margin: 3rem 0 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .card-stack {
+      display: grid;
+      gap: 1rem;
     }
 
     .card {
-      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.65rem;
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.18);
-    }
-
-    .card-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
+      transform: translateX(6px);
+      border-color: rgba(34, 211, 238, 0.55);
     }
 
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
       color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--muted);
     }
 
     .card code {
       color: var(--cyan);
-      background: rgba(34, 211, 238, 0.08);
-      padding: 0.1rem 0.35rem;
-      border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86em;
+      background: rgba(34, 211, 238, 0.08);
+      padding: 0.08rem 0.32rem;
+      border-radius: 4px;
     }
 
-    /* Interactive Terminal */
+    /* Terminal Panel */
     .terminal {
-      background: rgba(8, 10, 15, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(5, 9, 16, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 10px;
       overflow: hidden;
-      margin: 2rem 0;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
     }
 
     .terminal-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.7rem 1.1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.65rem 1rem;
+      background: rgba(34, 211, 238, 0.05);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.15);
     }
 
     .terminal-dots {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dot.r { background: #ef4444; }
     .dot.y { background: #f59e0b; }
     .dot.g { background: #22c55e; }
 
     .terminal-title {
-      margin-left: 0.6rem;
+      margin-left: 0.5rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      padding: 0.25rem 0.65rem;
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .copy-btn:hover {
-      background: rgba(34, 211, 238, 0.15);
-      border-color: var(--cyan);
-      color: #fff;
-    }
+    .copy-btn:hover { background: rgba(34, 211, 238, 0.2); }
 
     .terminal pre {
-      padding: 1.35rem 1.5rem;
+      padding: 1.25rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
       overflow-x: auto;
-      line-height: 1.75;
+      line-height: 1.8;
+      flex: 1;
     }
 
     .prompt { color: var(--accent); font-weight: 600; }
     .cmd { color: var(--cyan); }
-    .comment { color: #64748b; }
+    .comment { color: #5b7288; }
 
-    /* Warning Box */
     .warning {
-      display: flex;
-      gap: 0.85rem;
-      align-items: flex-start;
-      background: rgba(245, 158, 11, 0.07);
+      margin-top: 1.5rem;
+      background: rgba(245, 158, 11, 0.06);
       border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 12px;
-      padding: 1.1rem 1.3rem;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.86rem;
       color: #fcd34d;
-      margin-top: 2rem;
-      backdrop-filter: blur(8px);
     }
 
     footer {
       text-align: center;
-      margin-top: 3.5rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.86rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(34, 211, 238, 0.1);
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
+    footer a { color: var(--cyan); text-decoration: none; }
 
-    footer a:hover {
-      text-decoration: underline;
+    /* Mobile Responsive */
+    @media (max-width: 860px) {
+      .hero, .lower-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-left {
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-group {
+        justify-content: center;
+      }
+      .hero-right {
+        order: -1;
+      }
+      .holo-stage {
+        max-width: 320px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="bg-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
 
   <main class="container">
-    <header>
-      <div class="logo-wrap" aria-label="Voidflick OS Logo">
-        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="vGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#c084fc" />
-              <stop offset="55%" stop-color="#a855f7" />
-              <stop offset="100%" stop-color="#22d3ee" />
-            </linearGradient>
-          </defs>
-          <path d="M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z" fill="url(#vGrad)" />
-          <path d="M41 20 L50 44 L59 20" stroke="#07080d" stroke-width="5" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <br />
-      <div class="badge"><span class="pulse-dot"></span> v1.0 • EXPERIMENTAL • DEBIAN 13 BASE</div>
-      <h1>Voidflick OS</h1>
-      <p class="tagline">"<span id="typed"></span><span class="cursor"></span>"</p>
+    <nav class="hud-top">
+      <div class="hud-brand"><span class="pulse-dot"></span> VOIDFICK // OS</div>
+      <div>DEBIAN 13 BASE • EXPERIMENTAL</div>
+    </nav>
 
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://github.com/THEBOYCK/voidflick/releases" target="_blank" rel="noopener">
-          ↓ Download ISO (Releases)
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/THEBOYCK/voidflick" target="_blank" rel="noopener">
-          View on GitHub ↗
-        </a>
-      </div>
-    </header>
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge">NODE: LIVE-ISO • v1.0 RELEASE</div>
+        <h1>Voidflick OS</h1>
+        <p class="tagline">"<span id="typed"></span><span class="cursor"></span>"</p>
+        <p class="hero-desc">
+          A custom Debian 13 (Trixie) remastered Linux distribution featuring dual Cinnamon GUI &amp; Zsh CLI editions, custom <code>v*</code> command shortcuts, and the lightweight <code>voidinstall</code> CLI installer.
+        </p>
 
-    <section class="grid">
-      <div class="card">
-        <div class="card-icon">🖥️</div>
-        <h3>Two Editions</h3>
-        <p>Available in a remastered <strong>GUI Edition</strong> (Cinnamon + Firefox, LibreOffice, Celluloid) and a lightweight <strong>CLI Edition</strong> powered by Zsh.</p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://github.com/THEBOYCK/voidflick/releases" target="_blank" rel="noopener">
+            ↓ Download ISO
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/THEBOYCK/voidflick" target="_blank" rel="noopener">
+            GitHub Repository ↗
+          </a>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-icon">⚡</div>
-        <h3>Custom v* Commands</h3>
-        <p>Built-in custom shell command ecosystem with <code>v*</code> shortcuts designed for faster terminal workflows right out of the box.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🚀</div>
-        <h3>voidinstall &amp; Custom Boot</h3>
-        <p>The lightweight <strong>CLI Edition</strong> ships with the custom <code>voidinstall</code> installer, alongside a custom GRUB boot menu and Voidflick branding on Debian 13.</p>
+
+      <div class="hero-right">
+        <div class="holo-stage" id="holoStage">
+          <canvas id="scifiMap"></canvas>
+          <div class="hud-ring hud-ring-outer"></div>
+          <div class="hud-ring hud-ring-mid"></div>
+
+          <div class="v-core" id="vLogo" title="Move your mouse around!">
+            <svg class="v-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="vGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c084fc" />
+                  <stop offset="50%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <path d="M14 20 L34 20 L50 62 L66 20 L86 20 L58 86 L42 86 Z" fill="url(#vGrad)" />
+              <path d="M41 20 L50 44 L59 20" stroke="#04070d" stroke-width="5" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="hud-clock" id="hudClock">00:00:00.000</div>
+        </div>
       </div>
     </section>
 
-    <section class="terminal">
-      <div class="terminal-bar">
-        <div class="terminal-dots">
-          <span class="dot r"></span>
-          <span class="dot y"></span>
-          <span class="dot g"></span>
-          <span class="terminal-title">voidflick@live:~</span>
+    <section class="lower-grid">
+      <div class="card-stack">
+        <div class="card">
+          <h3>🖥️ Two Editions</h3>
+          <p>Choose between the remastered <strong>GUI Edition</strong> (Cinnamon + Firefox, LibreOffice, Celluloid) or the fast <strong>CLI Edition</strong> powered by Zsh.</p>
         </div>
-        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        <div class="card">
+          <h3>⚡ Custom v* Commands</h3>
+          <p>Built-in custom shell command ecosystem with <code>v*</code> shortcuts designed for faster terminal workflows right out of the box.</p>
+        </div>
+        <div class="card">
+          <h3>🚀 voidinstall &amp; Custom Boot</h3>
+          <p>The lightweight <strong>CLI Edition</strong> ships with the custom <code>voidinstall</code> installer, custom GRUB boot menu, and Voidflick branding.</p>
+        </div>
       </div>
-      <pre id="codeBlock"><span class="comment"># Check out the project</span>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+            <span class="terminal-title">voidflick@live:~</span>
+          </div>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+        <pre><span class="comment"># Clone repository</span>
 <span class="prompt">voidflick@live:~$</span> <span class="cmd">git clone</span> https://github.com/THEBOYCK/voidflick.git
 
-<span class="comment"># Launch the custom installer (CLI Edition only)</span>
+<span class="comment"># Run installer (CLI Edition only)</span>
 <span class="prompt">voidflick@live:~$</span> <span class="cmd">sudo voidinstall</span></pre>
+      </div>
     </section>
 
     <div class="warning">
-      <span>⚠️</span>
-      <div><strong>Experimental Release:</strong> Voidflick OS is an experimental hobby distro made out of pure dev boredom. Test it in a VM first (VMware, VirtualBox, QEMU/Proxmox) and use at your own risk!</div>
+      <strong>⚠️ Experimental Release:</strong> Voidflick OS is an experimental hobby distro made out of pure dev boredom. Test it in a VM first (VMware, VirtualBox, QEMU/Proxmox) and use at your own risk!
     </div>
 
     <footer>
@@ -520,28 +569,156 @@
   </main>
 
   <script>
-    // Typing animation for tagline
+    // 1. Typing Animation
     const text = "born from dev boredom :3";
     const typedEl = document.getElementById("typed");
     let idx = 0;
-    function typeLoop() {
+    (function typeLoop() {
       if (idx < text.length) {
-        typedEl.textContent += text.charAt(idx);
-        idx++;
+        typedEl.textContent += text.charAt(idx++);
         setTimeout(typeLoop, 55);
       }
-    }
-    setTimeout(typeLoop, 300);
+    })();
 
-    // Copy button for terminal commands
+    // 2. Live Sci-Fi Clock with Milliseconds
+    const clockEl = document.getElementById("hudClock");
+    setInterval(() => {
+      const now = new Date();
+      const pad = (n, l = 2) => String(n).padStart(l, "0");
+      clockEl.textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}.${pad(now.getMilliseconds(), 3)}`;
+    }, 45);
+
+    // 3. Copy Terminal Command
     const copyBtn = document.getElementById("copyBtn");
     copyBtn.addEventListener("click", () => {
-      const cmdText = "git clone https://github.com/THEBOYCK/voidflick.git\nsudo voidinstall";
-      navigator.clipboard.writeText(cmdText).then(() => {
+      navigator.clipboard.writeText("git clone https://github.com/THEBOYCK/voidflick.git\nsudo voidinstall").then(() => {
         copyBtn.textContent = "Copied!";
-        setTimeout(() => (copyBtn.textContent = "Copy"), 1600);
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
       });
     });
+
+    // 4. Interactive 3D Mouse-Reactive Logo V
+    const vLogo = document.getElementById("vLogo");
+    let targetMouseX = 0, targetMouseY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      const rect = vLogo.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      const dx = (e.clientX - cx) / (window.innerWidth / 2);
+      const dy = (e.clientY - cy) / (window.innerHeight / 2);
+
+      targetMouseX = dx;
+      targetMouseY = dy;
+
+      const rotateY = Math.max(-28, Math.min(28, dx * 28));
+      const rotateX = Math.max(-28, Math.min(28, -dy * 28));
+      const moveX = dx * 16;
+      const moveY = dy * 16;
+
+      vLogo.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      vLogo.style.boxShadow = `${-dx * 22}px ${-dy * 22}px 40px rgba(34, 211, 238, 0.35), 0 0 32px rgba(168, 85, 247, 0.35)`;
+    });
+
+    // 5. Sci-Fi Wireframe Hologram Sphere (Canvas)
+    const canvas = document.getElementById("scifiMap");
+    const ctx = canvas.getContext("2d");
+
+    let w, h, radius;
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      radius = Math.min(w, h) * 0.39;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // Generate Fibonacci sphere points
+    const NODE_COUNT = 120;
+    const nodes = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const y = 1 - (i / (NODE_COUNT - 1)) * 2;
+      const rAtY = Math.sqrt(1 - y * y);
+      const theta = 2.399963229728653 * i; // golden angle
+      nodes.push({
+        x: Math.cos(theta) * rAtY,
+        y: y,
+        z: Math.sin(theta) * rAtY
+      });
+    }
+
+    let angleY = 0;
+    let angleX = 0.25;
+
+    function drawSphere() {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+
+      angleY += 0.0045 + targetMouseX * 0.008;
+      angleX += ((targetMouseY * 0.5) - angleX) * 0.04;
+
+      const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+
+      const projected = nodes.map((p) => {
+        // Rotate Y
+        let x1 = p.x * cosY - p.z * sinY;
+        let z1 = p.z * cosY + p.x * sinY;
+        // Rotate X
+        let y2 = p.y * cosX - z1 * sinX;
+        let z2 = z1 * cosX + p.y * sinX;
+
+        const scale = 2.6 / (2.6 - z2);
+        return {
+          x: cx + x1 * radius * scale,
+          y: cy + y2 * radius * scale,
+          z: z2,
+          scale
+        };
+      });
+
+      // Draw wireframe connections
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < projected.length; j++) {
+          const a = projected[i];
+          const b = projected[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < radius * 0.42) {
+            const alpha = (1 - dist / (radius * 0.42)) * 0.28 * ((a.z + b.z + 2) / 4);
+            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw glowing nodes
+      for (const p of projected) {
+        const depth = (p.z + 1) / 2;
+        const size = 1 + depth * 2.1;
+        ctx.fillStyle = depth > 0.65
+          ? `rgba(192, 132, 252, ${0.4 + depth * 0.6})`
+          : `rgba(34, 211, 238, ${0.2 + depth * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawSphere);
+    }
+    drawSphere();
   </script>
 </body>
 </html>
